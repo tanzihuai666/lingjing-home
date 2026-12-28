@@ -1,102 +1,296 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>灵境 · LingJing</title>
-<meta name="description" content="灵境导航 — 个人服务入口">
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  :root{
-    --bg:#070a12; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
-    --text:#e8ecf4; --muted:#8b94a7; --accent:#7dd3fc; --accent2:#c4b5fd;
-  }
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-    background:var(--bg); color:var(--text); min-height:100vh;
-    display:flex; flex-direction:column; align-items:center;
-    padding:9vh 20px 48px; overflow-x:hidden;
-  }
-  .glow{ position:fixed; border-radius:50%; filter:blur(110px); opacity:.5; pointer-events:none; z-index:0; }
-  .g1{ width:520px;height:520px;background:#1d4ed8;top:-220px;left:-140px; }
-  .g2{ width:460px;height:460px;background:#6d28d9;bottom:-200px;right:-120px;opacity:.38; }
-  .g3{ width:300px;height:300px;background:#0e7490;top:38%;left:56%;opacity:.3; }
-  main{ position:relative; z-index:1; width:100%; max-width:880px; }
-  .hero{ text-align:center; margin-bottom:52px; }
-  .seal{
-    display:inline-flex; align-items:center; justify-content:center;
-    width:64px;height:64px;border-radius:18px;font-size:30px;font-weight:700;
-    background:linear-gradient(135deg,rgba(125,211,252,.18),rgba(196,181,253,.18));
-    border:1px solid var(--line); backdrop-filter:blur(12px); margin-bottom:22px;
-  }
-  h1{
-    font-size:clamp(42px,8vw,68px); letter-spacing:.28em; text-indent:.28em; font-weight:700;
-    background:linear-gradient(100deg,#f0f6ff 20%,var(--accent) 55%,var(--accent2) 85%);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
-  .sub{ margin-top:14px; color:var(--muted); font-size:15px; letter-spacing:.35em; text-indent:.35em; }
-  .clock{ margin-top:26px; color:var(--muted); font-size:13px; letter-spacing:.12em; font-variant-numeric:tabular-nums; }
-  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
-  a.card{
-    display:block; text-decoration:none; color:inherit; padding:24px 22px;
-    background:var(--card); border:1px solid var(--line); border-radius:18px;
-    backdrop-filter:blur(14px); transition:transform .25s ease,border-color .25s ease,background .25s ease;
-  }
-  a.card:hover{ transform:translateY(-4px); border-color:rgba(125,211,252,.45); background:rgba(255,255,255,.07); }
-  .icon{
-    width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
-    font-size:21px;margin-bottom:16px;border:1px solid var(--line);
-    background:linear-gradient(135deg,rgba(125,211,252,.14),rgba(196,181,253,.10));
-  }
-  .name{ font-size:17px; font-weight:600; margin-bottom:6px; }
-  .desc{ font-size:13.5px; color:var(--muted); line-height:1.65; }
-  .host{ margin-top:14px; font-size:12px; color:#5f6b80; font-family:ui-monospace,Menlo,monospace; word-break:break-all; }
-  footer{ margin-top:56px; text-align:center; color:#525c6e; font-size:12.5px; letter-spacing:.18em; }
-</style>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>灵境 LingJing — 个人服务导航</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#191919",
+            "tertiary-fixed-dim": "#c9c6bd",
+            "primary-fixed": "#ffdbd0",
+            "surface-container-low": "#f6f4ec",
+            "primary-fixed-dim": "#ffb59e",
+            "secondary-container": "#e2dfda",
+            "error": "#ba1a1a",
+            "on-surface-variant": "#55433d",
+            "surface-container-highest": "#e4e2db",
+            "on-primary-fixed-variant": "#7a2f15",
+            "surface-dim": "#dcdad2",
+            "surface-tint": "#99462a",
+            "on-error": "#ffffff",
+            "surface": "#FAF9F5",
+            "on-primary-container": "#541400",
+            "surface-container-high": "#eae8e0",
+            "primary-container": "#d97757",
+            "secondary": "#5f5e5a",
+            "inverse-surface": "#30312c",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#e5e2d9",
+            "on-error-container": "#93000a",
+            "surface-variant": "#e4e2db",
+            "surface-container": "#E8E6DC",
+            "outline-variant": "#dbc1b9",
+            "on-secondary-container": "#64635e",
+            "primary": "#99462a",
+            "tertiary-container": "#94928a",
+            "inverse-primary": "#ffb59e",
+            "on-tertiary-fixed-variant": "#484740",
+            "on-tertiary-fixed": "#1c1c16",
+            "on-secondary-fixed-variant": "#474743",
+            "background": "#F0EEE6",
+            "surface-bright": "#fbf9f1",
+            "secondary-fixed": "#e5e2dd",
+            "outline": "#D8D5C9",
+            "on-primary-fixed": "#390b00",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed": "#1c1c19",
+            "tertiary": "#5f5f57",
+            "inverse-on-surface": "#f3f1e9",
+            "on-tertiary-container": "#2b2b25",
+            "on-background": "#191919",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#c9c6c1",
+            "on-primary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "32px",
+            "space-lg": "24px",
+            "space-xs": "4px",
+            "space-xxl": "80px",
+            "gutter": "24px",
+            "space-md": "16px",
+            "space-xl": "48px",
+            "space-sm": "8px"
+          },
+          "fontFamily": {
+            "body-sm": [
+              "Noto Sans"
+            ],
+            "body-md": [
+              "Noto Sans"
+            ],
+            "body-lg": [
+              "Noto Sans"
+            ],
+            "label-md": [
+              "Noto Sans"
+            ],
+            "headline-lg-mobile": [
+              "Noto Serif"
+            ],
+            "label-sm": [
+              "Noto Sans"
+            ],
+            "headline-md": [
+              "Noto Serif"
+            ],
+            "headline-lg": [
+              "Noto Serif"
+            ],
+            "headline-sm": [
+              "Noto Serif"
+            ]
+          },
+          "fontSize": {
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.08em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "10px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.1em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "48px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body>
-<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
-<main>
-  <div class="hero">
-    <div class="seal">灵</div>
-    <h1>灵境</h1>
-    <div class="sub">LINGJING · 个人服务导航</div>
-    <div class="clock" id="clock"></div>
-  </div>
-  <div class="grid">
-    <a class="card" href="https://8788-agqyciwzcuaqrcgj2i3fci5fmy.instabox.tech/" target="_blank" rel="noopener">
-      <div class="icon">⬡</div>
-      <div class="name">反代管理面板</div>
-      <div class="desc">WorkBuddy 反代 Hub：账号池、模型目录与用量管理</div>
-      <div class="host">8788 · instabox.tech</div>
-    </a>
-    <a class="card" href="https://3082-agqyciwzcuaqrcgj2i3fci5fmy.instabox.tech/" target="_blank" rel="noopener">
-      <div class="icon">⌘</div>
-      <div class="name">DSH 工作台</div>
-      <div class="desc">DeepSeek Harness：多工作区会话与任务台</div>
-      <div class="host">3082 · instabox.tech</div>
-    </a>
-    <a class="card" href="https://8787-agqyciwzcuaqrcgj2i3fci5fmy.instabox.tech/" target="_blank" rel="noopener">
-      <div class="icon">✦</div>
-      <div class="name">AI Studio 网关</div>
-      <div class="desc">Gemini 反代网关状态与接口入口</div>
-      <div class="host">8787 · instabox.tech</div>
-    </a>
-    <a class="card" href="https://jiesonyi--novel-tts-web.us-east.modal.run/" target="_blank" rel="noopener">
-      <div class="icon">♪</div>
-      <div class="name">小说配音站</div>
-      <div class="desc">多角色自动配音：分章、选角与有声书生成</div>
-      <div class="host">novel-tts · modal.run</div>
-    </a>
-  </div>
-  <footer>灵境 · LINGJING.CV</footer>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="w-full bg-background border-b border-outline">
+<div class="max-w-3xl mx-auto px-8 py-6 flex justify-between items-center w-full">
+<a class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface hover:text-primary transition-colors duration-200" href="#">
+        灵境 <span class="italic font-normal text-on-surface-variant">LingJing</span>
+</a>
+<span class="font-label-sm text-label-sm text-secondary uppercase">
+        PERSONAL INDEX
+      </span>
+</div>
+</header>
+<main class="flex-1 w-full max-w-3xl mx-auto px-8">
+<section class="pt-space-xxl pb-space-xl md:pt-28 md:pb-20">
+<p class="font-label-sm text-label-sm text-primary uppercase mb-space-md">
+        INDEX · 2026
+      </p>
+<h1 class="font-headline-lg text-headline-lg md:text-5xl md:leading-tight text-on-surface tracking-tight mb-space-lg">
+        灵境 <span class="italic font-normal text-on-surface-variant ml-2">LingJing</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+        个人服务导航 — 我所有在线服务的入口都在这里。
+      </p>
+</section>
+<section aria-label="服务目录" class="pb-space-xxl">
+<div class="border-t border-outline">
+<a class="group flex items-baseline justify-between gap-space-md py-space-lg border-b border-outline transition-transform duration-200 ease-out hover:translate-x-1.5" href="https://8788-agqyciwzcuaqrcgj2i3fci5fmy.instabox.tech/" target="_blank" rel="noopener">
+<div class="flex items-baseline gap-space-lg min-w-0">
+<span class="font-label-md text-label-md text-secondary group-hover:text-primary-container transition-colors duration-200 shrink-0">
+              01
+            </span>
+<div class="min-w-0">
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-200">
+                反代管理面板
+              </h2>
+<p class="font-body-md text-body-md text-secondary mt-space-xs truncate">
+                WorkBuddy Hub，账号池与模型管理
+              </p>
+</div>
+</div>
+<span aria-hidden="true" class="font-body-lg text-body-lg text-secondary group-hover:text-primary-container transition-colors duration-200 shrink-0">
+            →
+          </span>
+</a>
+<a class="group flex items-baseline justify-between gap-space-md py-space-lg border-b border-outline transition-transform duration-200 ease-out hover:translate-x-1.5" href="https://3082-agqyciwzcuaqrcgj2i3fci5fmy.instabox.tech/" target="_blank" rel="noopener">
+<div class="flex items-baseline gap-space-lg min-w-0">
+<span class="font-label-md text-label-md text-secondary group-hover:text-primary-container transition-colors duration-200 shrink-0">
+              02
+            </span>
+<div class="min-w-0">
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-200">
+                DSH 工作台
+              </h2>
+<p class="font-body-md text-body-md text-secondary mt-space-xs truncate">
+                DeepSeek Harness，多工作区会话
+              </p>
+</div>
+</div>
+<span aria-hidden="true" class="font-body-lg text-body-lg text-secondary group-hover:text-primary-container transition-colors duration-200 shrink-0">
+            →
+          </span>
+</a>
+<a class="group flex items-baseline justify-between gap-space-md py-space-lg border-b border-outline transition-transform duration-200 ease-out hover:translate-x-1.5" href="https://8787-agqyciwzcuaqrcgj2i3fci5fmy.instabox.tech/" target="_blank" rel="noopener">
+<div class="flex items-baseline gap-space-lg min-w-0">
+<span class="font-label-md text-label-md text-secondary group-hover:text-primary-container transition-colors duration-200 shrink-0">
+              03
+            </span>
+<div class="min-w-0">
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-200">
+                AI Studio 网关
+              </h2>
+<p class="font-body-md text-body-md text-secondary mt-space-xs truncate">
+                Gemini 反代，接口与状态入口
+              </p>
+</div>
+</div>
+<span aria-hidden="true" class="font-body-lg text-body-lg text-secondary group-hover:text-primary-container transition-colors duration-200 shrink-0">
+            →
+          </span>
+</a>
+<a class="group flex items-baseline justify-between gap-space-md py-space-lg border-b border-outline transition-transform duration-200 ease-out hover:translate-x-1.5" href="https://jiesonyi--novel-tts-web.us-east.modal.run/" target="_blank" rel="noopener">
+<div class="flex items-baseline gap-space-lg min-w-0">
+<span class="font-label-md text-label-md text-secondary group-hover:text-primary-container transition-colors duration-200 shrink-0">
+              04
+            </span>
+<div class="min-w-0">
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-200">
+                小说配音站
+              </h2>
+<p class="font-body-md text-body-md text-secondary mt-space-xs truncate">
+                多角色自动配音，有声书生成
+              </p>
+</div>
+</div>
+<span aria-hidden="true" class="font-body-lg text-body-lg text-secondary group-hover:text-primary-container transition-colors duration-200 shrink-0">
+            →
+          </span>
+</a>
+</div>
+</section>
 </main>
-<script>
-  const el=document.getElementById('clock');
-  const tick=()=>{const d=new Date();
-    el.textContent=d.toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'})
-      +' · '+d.toLocaleTimeString('zh-CN',{hour12:false});};
-  tick(); setInterval(tick,1000);
-</script>
-</body>
-</html>
+<footer class="w-full bg-background border-t border-outline">
+<div class="max-w-3xl mx-auto px-8 py-8 flex flex-col sm:flex-row justify-between items-center gap-4 w-full">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">
+        lingjing.cv
+      </a>
+<span class="font-body-sm text-body-sm text-secondary">
+        灵境 · 个人服务导航
+      </span>
+</div>
+</footer>
+</body></html>
